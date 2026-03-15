@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "69250360956",
+    "project_id": "rutinim-338b5",
+    "storage_bucket": "rutinim-338b5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:69250360956:android:d3447ad81de2c4f1abcbf9",
+        "android_client_info": {
+          "package_name": "com.example.rutinim"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADZuAt4GQytdApISpzoqswe3V0Ip5gZlo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
