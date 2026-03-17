@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 // Renk paleti
 class RutinimRenkler {
-  static const Color birincil = Color(0xFF1D9E75);   // Teal
-  static const Color ikincil  = Color(0xFF534AB7);   // Mor
-  static const Color arka     = Color(0xFFFAFAF8);   // Krem beyaz
-  static const Color koyu     = Color(0xFF1A1A18);   // Koyu metin
-  static const Color gri      = Color(0xFF757573);
-  static const Color acikGri  = Color(0xFFE8E8E6);
+  static const Color birincil  = Color(0xFF1D9E75);   // Teal
+  static const Color ikincil   = Color(0xFF534AB7);   // Mor
+  static const Color arka      = Color(0xFFFAFAF8);   // Krem beyaz
+  static const Color koyu      = Color(0xFF1A1A18);   // Koyu metin
+  static const Color gri       = Color(0xFF757573);
+  static const Color acikGri   = Color(0xFFE8E8E6);
+  static const Color kartBeyaz = Color(0xFFFFFFFF);   // Kart arka plani
 }
 
 // Tipografi boyutlari

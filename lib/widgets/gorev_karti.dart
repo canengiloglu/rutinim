@@ -1,65 +1,114 @@
 import 'package:flutter/material.dart';
-import '../models/gorev_modeli.dart';
 import '../utils/sabitler.dart';
 
-// Tek bir gorev icin kart widget'i
-class GorevKarti extends StatelessWidget {
-  final GorevModeli gorev;
+// Tek bir mikro gorev icin kart widget'i
+// Toplanti saati, kategori ve tamamlama durumu gosterir
+// onKartTap: kart govdesine tiklaninca (detay ekrani)
+// onTamamla: checkbox'a tiklaninca (kisa yol tamamlama)
+class GorevKartiWidget extends StatelessWidget {
+  final IconData ikon;
+  final String baslik;
+  final String toplantiBilgisi; // ornek: "10:30 · Toplantı arası"
+  final String sureVeKategori;  // ornek: "2 dk · Hidrasyon"
+  final Color ikonRengi;
   final bool tamamlandi;
-  final VoidCallback? onTamamla;
+  final VoidCallback? onKartTap;  // Kart govdesine tiklama → detay
+  final VoidCallback? onTamamla;  // Checkbox tiklama → direkt tamamla
 
-  const GorevKarti({
+  const GorevKartiWidget({
     super.key,
-    required this.gorev,
+    required this.ikon,
+    required this.baslik,
+    required this.toplantiBilgisi,
+    required this.sureVeKategori,
+    required this.ikonRengi,
     this.tamamlandi = false,
+    this.onKartTap,
     this.onTamamla,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: InkWell(
-        onTap: tamamlandi ? null : onTamamla,
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: RutinimRenkler.kartBeyaz,
         borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              _EmojiAvatar(emoji: gorev.emoji, tamamlandi: tamamlandi),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      gorev.baslik,
-                      style: TextStyle(
-                        fontSize: RutinimYazi.govde,
-                        fontWeight: FontWeight.w600,
-                        color: tamamlandi
-                            ? RutinimRenkler.gri
-                            : RutinimRenkler.koyu,
-                        decoration: tamamlandi
-                            ? TextDecoration.lineThrough
-                            : null,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      gorev.aciklama,
-                      style: const TextStyle(
-                        fontSize: RutinimYazi.kucuk,
-                        color: RutinimRenkler.gri,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: tamamlandi ? null : onKartTap,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            child: Row(
+              children: [
+                // Sol: tam renkli daire + beyaz ikon
+                _IkonDaire(
+                  ikon: ikon,
+                  renk: ikonRengi,
+                  tamamlandi: tamamlandi,
                 ),
-              ),
-              const SizedBox(width: 8),
-              _SureBadge(dakika: gorev.sureDakika, tamamlandi: tamamlandi),
-            ],
+
+                const SizedBox(width: 12),
+
+                // Orta: baslik ve bilgi satirlari
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        baslik,
+                        style: TextStyle(
+                          fontSize: RutinimYazi.govde,
+                          fontWeight: FontWeight.w600,
+                          color: tamamlandi
+                              ? RutinimRenkler.gri
+                              : RutinimRenkler.koyu,
+                          decoration: tamamlandi
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
+                      ),
+                      if (toplantiBilgisi.isNotEmpty) ...[
+                        const SizedBox(height: 3),
+                        Text(
+                          toplantiBilgisi,
+                          style: const TextStyle(
+                            fontSize: RutinimYazi.kucuk,
+                            color: RutinimRenkler.gri,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 2),
+                      Text(
+                        sureVeKategori,
+                        style: const TextStyle(
+                          fontSize: RutinimYazi.mikro,
+                          color: RutinimRenkler.gri,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(width: 10),
+
+                // Sag: yuvarlak checkbox
+                _TamamlaButonu(
+                  tamamlandi: tamamlandi,
+                  onTap: tamamlandi ? null : onTamamla,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -67,11 +116,19 @@ class GorevKarti extends StatelessWidget {
   }
 }
 
-class _EmojiAvatar extends StatelessWidget {
-  final String emoji;
+// ────────────────────────────────────────────
+// Sol: tam renkli daire (48x48) + beyaz Material ikonu
+// ────────────────────────────────────────────
+class _IkonDaire extends StatelessWidget {
+  final IconData ikon;
+  final Color renk;
   final bool tamamlandi;
 
-  const _EmojiAvatar({required this.emoji, required this.tamamlandi});
+  const _IkonDaire({
+    required this.ikon,
+    required this.renk,
+    required this.tamamlandi,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -79,41 +136,46 @@ class _EmojiAvatar extends StatelessWidget {
       width: 48,
       height: 48,
       decoration: BoxDecoration(
-        color: tamamlandi
-            ? RutinimRenkler.acikGri
-            : RutinimRenkler.birincil.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
+        shape: BoxShape.circle,
+        // Tamamlandiysa soluk gri, aksi halde tam renk
+        color: tamamlandi ? RutinimRenkler.acikGri : renk,
       ),
-      child: Center(
-        child: Text(emoji, style: const TextStyle(fontSize: 24)),
+      child: Icon(
+        ikon,
+        color: tamamlandi ? RutinimRenkler.gri : Colors.white,
+        size: 22,
       ),
     );
   }
 }
 
-class _SureBadge extends StatelessWidget {
-  final int dakika;
+// ────────────────────────────────────────────
+// Sag: animasyonlu yuvarlak tamamla butonu
+// ────────────────────────────────────────────
+class _TamamlaButonu extends StatelessWidget {
   final bool tamamlandi;
+  final VoidCallback? onTap;
 
-  const _SureBadge({required this.dakika, required this.tamamlandi});
+  const _TamamlaButonu({required this.tamamlandi, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: tamamlandi
-            ? RutinimRenkler.acikGri
-            : RutinimRenkler.birincil.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        '$dakika dk',
-        style: TextStyle(
-          fontSize: RutinimYazi.mikro,
-          fontWeight: FontWeight.w600,
-          color: tamamlandi ? RutinimRenkler.gri : RutinimRenkler.birincil,
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: tamamlandi ? RutinimRenkler.birincil : Colors.transparent,
+          border: tamamlandi
+              ? null
+              : Border.all(color: RutinimRenkler.acikGri, width: 2),
         ),
+        child: tamamlandi
+            ? const Icon(Icons.check_rounded, color: Colors.white, size: 17)
+            : null,
       ),
     );
   }

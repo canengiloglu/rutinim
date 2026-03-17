@@ -5,7 +5,25 @@
       "Bash(flutter analyze:*)",
       "Bash(flutter devices:*)",
       "Bash(flutter run:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(flutter emulators:*)",
+      "Bash(echo:*)",
+      "Bash(taskkill:*)",
+      "Bash(flutter test:*)",
+      "Bash(cd:*)",
+      "Bash($env:LOCALAPPDATA/Android/Sdk/platform-tools/adb shell:*)",
+      "Bash(/c/Users/Cann/AppData/Local/Android/Sdk/platform-tools/adb.exe shell:*)",
+      "Bash(keytool:*)",
+      "Bash(\"/c/Program Files/Java/jdk-21/bin/keytool\" -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android 2>&1)",
+      "Read(//c/Program Files/**)",
+      "Bash(where java:*)",
+      "Bash(\"D:/AndroidStudio/jbr/bin/keytool\" -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android 2>&1)",
+      "Bash(adb shell:*)",
+      "Bash($ANDROID_HOME/platform-tools/adb shell:*)",
+      "Bash(curl:*)",
+      "Bash(flutter build:*)",
+      "Bash(~/AppData/Local/Android/Sdk/platform-tools/adb shell:*)"
     ]
   }
 }

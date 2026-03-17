@@ -12,21 +12,16 @@ class GorevRepository {
   CollectionReference get _tamamlamalar =>
       _db.collection(RutinimSabitler.tamamlamalarKoleksiyonu);
 
-  // Tum aktif gorevleri getir
+  // Tum gorevleri getir
   Future<List<GorevModeli>> aktifGorevleriGetir() async {
-    final sorgu = await _gorevler
-        .where('aktif', isEqualTo: true)
-        .get();
+    final sorgu = await _gorevler.get();
     return sorgu.docs.map(GorevModeli.fromFirestore).toList();
   }
 
-  // Kategoriye gore gorev getir
-  Future<List<GorevModeli>> kategoriyeGoreGetir(
-    GorevKategorisi kategori,
-  ) async {
+  // Kategoriye gore gorev getir (kategori: 'hidrasyon', 'hareket' vb.)
+  Future<List<GorevModeli>> kategoriyeGoreGetir(String kategori) async {
     final sorgu = await _gorevler
-        .where('aktif', isEqualTo: true)
-        .where('kategori', isEqualTo: kategori.name)
+        .where('kategori', isEqualTo: kategori)
         .get();
     return sorgu.docs.map(GorevModeli.fromFirestore).toList();
   }
@@ -37,9 +32,8 @@ class GorevRepository {
     required int maxDakika,
   }) async {
     final sorgu = await _gorevler
-        .where('aktif', isEqualTo: true)
-        .where('sureDakika', isGreaterThanOrEqualTo: minDakika)
-        .where('sureDakika', isLessThanOrEqualTo: maxDakika)
+        .where('sure', isGreaterThanOrEqualTo: minDakika)
+        .where('sure', isLessThanOrEqualTo: maxDakika)
         .get();
     return sorgu.docs.map(GorevModeli.fromFirestore).toList();
   }
